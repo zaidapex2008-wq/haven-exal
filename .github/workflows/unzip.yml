@@ -21,6 +21,8 @@ jobs:
         run: |
           if [ -d extracted/havenexal-source/havenexal ]; then
             cp -r extracted/havenexal-source/havenexal/. .
+          elif [ -d extracted/havenexal ]; then
+            cp -r extracted/havenexal/. .
           else
             cp -r extracted/. .
           fi
