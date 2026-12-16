@@ -13,6 +13,11 @@ jobs:
   android-apk:
     name: Build installable debug APK
     runs-on: ubuntu-24.04
+
+    defaults:
+      run:
+        working-directory: ./havenexal
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -50,7 +55,7 @@ jobs:
             pnpm exec expo prebuild --platform android --no-install
 
       - name: Build APK
-        working-directory: android
+        working-directory: ./havenexal/android
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
@@ -59,6 +64,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: havenexal-android-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: havenexal/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+          
